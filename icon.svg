@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#0a0a0a"/>
+
+  <!-- Vinyl disc -->
+  <circle cx="220" cy="285" r="155" fill="#181818"/>
+  <!-- Groove rings -->
+  <circle cx="220" cy="285" r="136" fill="none" stroke="#222" stroke-width="1.5"/>
+  <circle cx="220" cy="285" r="117" fill="none" stroke="#1e1e1e" stroke-width="1.5"/>
+  <circle cx="220" cy="285" r="98"  fill="none" stroke="#222" stroke-width="1.5"/>
+  <circle cx="220" cy="285" r="79"  fill="none" stroke="#1e1e1e" stroke-width="1.5"/>
+  <!-- Center label (Spotify green) -->
+  <circle cx="220" cy="285" r="55" fill="#1DB954"/>
+  <!-- Spindle hole -->
+  <circle cx="220" cy="285" r="14" fill="#0a0a0a"/>
+
+  <!-- Tonearm pivot -->
+  <circle cx="410" cy="80" r="22" fill="#1c1c1c" stroke="#2e2e2e" stroke-width="2.5"/>
+  <!-- Arm -->
+  <line x1="410" y1="80" x2="334" y2="220" stroke="#c8c8c8" stroke-width="10" stroke-linecap="round"/>
+  <!-- Needle tip -->
+  <circle cx="334" cy="220" r="9" fill="#1DB954"/>
+</svg>
