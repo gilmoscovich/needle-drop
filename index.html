@@ -1315,8 +1315,29 @@ async function resumeInSpotify(albumId) {
     if (res.status === 204 || res.ok) {
       toast('Playing!', 'success');
     } else if (res.status === 404) {
-      toast('Open Spotify on a device first, then try again', 'error');
-      window.location.href = bm.trackUri;
+      // No active device — open Spotify, then retry up to 5 times
+      window.open(bm.trackUri);
+      toast('Opening Spotify… retrying', '');
+      let attempts = 0;
+      const retry = setInterval(async () => {
+        attempts++;
+        const r = await spotifyFetch('/me/player/play', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            context_uri: bm.albumUri,
+            offset: { position: bm.trackIndex },
+            position_ms
+          })
+        });
+        if (r.status === 204 || r.ok) {
+          clearInterval(retry);
+          toast('Playing!', 'success');
+        } else if (attempts >= 5) {
+          clearInterval(retry);
+          toast('Could not connect to Spotify', 'error');
+        }
+      }, 2000);
     } else {
       const err = await res.json().catch(() => ({}));
       throw new Error(err?.error?.message || `HTTP ${res.status}`);
